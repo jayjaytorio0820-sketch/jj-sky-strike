@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.jayjay.skystrike'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.jayjay.skystrike'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        jj {
+            storeFile file('skystrike.jks')
+            storePassword 'skystrike123'
+            keyAlias 'skystrike'
+            keyPassword 'skystrike123'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.jj }
+        release { minifyEnabled false; signingConfig signingConfigs.jj }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
